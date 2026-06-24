@@ -1,0 +1,107 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "memos"
+version = "1.0.0"
+description = "MemOS - Universal AI Agent Memory & Context Operating System. The first persistent memory layer for AI agents that solves context amnesia, auto-generates skills, compresses context by 60-95%, and provides cross-agent shared knowledge graphs."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "lanekingkong", email = "lanekingkong@github.com"}
+]
+keywords = ["ai-agent", "context-engineering", "memory", "skills", "llm", "claude", "agent-memory", "context-compression"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "networkx>=3.0",
+    "numpy>=1.24",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+    "click>=8.0",
+    "httpx>=0.25",
+    "sqlalchemy>=2.0",
+    "chromadb>=0.4",
+    "tiktoken>=0.5",
+    "tree-sitter>=0.20",
+    "watchfiles>=0.20",
+    "json-repair>=0.25",
+    "diskcache>=5.6",
+    "anyio>=4.0",
+    "mcp>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.0",
+    "black>=24.0",
+    "ruff>=0.3",
+    "mypy>=1.8",
+    "pre-commit>=3.6",
+]
+all = [
+    "memos[dev]",
+    "torch>=2.0",
+    "transformers>=4.36",
+    "sentence-transformers>=2.2",
+]
+
+[project.scripts]
+memos = "memos.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lanekingkong/memos"
+Documentation = "https://github.com/lanekingkong/memos/tree/main/docs"
+Repository = "https://github.com/lanekingkong/memos.git"
+Issues = "https://github.com/lanekingkong/memos/issues"
+
+[tool.setuptools.packages.find]
+include = ["memos*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["memos"]
+omit = ["tests/*", "docs/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+precision = 2
